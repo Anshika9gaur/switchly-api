@@ -3,7 +3,6 @@ package com.switchly.api.service;
 import com.switchly.api.exception.NotFoundException;
 import com.switchly.api.model.Organization;
 import com.switchly.api.model.Project;
-import com.switchly.api.repository.InMemoryOrganizationRepository;
 import com.switchly.api.repository.ProjectRepository;
 import org.springframework.stereotype.Service;
 
@@ -32,6 +31,6 @@ public class ProjectService {
 
     public List<Project> getAllForOrganization(UUID organizationId) {
         organizationService.getById(organizationId);  // 404 if it doesn't exist
-        return projectRepository.findByOrgId(organizationId);
+        return projectRepository.findByOrganizationId(organizationId);
     }
 }
